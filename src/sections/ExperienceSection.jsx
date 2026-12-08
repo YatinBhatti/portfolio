@@ -1,5 +1,5 @@
 import React from 'react'
-import TitleHeader from '../components/TItleHeader'
+import TitleHeader from '../components/TitleHeader'
 import { expCards } from '../constants'
 import GlowCard from '../components/GlowCard'
 import gsap from "gsap"
@@ -25,19 +25,15 @@ const ExperienceSection = () => {
         })
         })
         gsap.to(".timeline",{
+            scaleY:0,
             transformOrigin:"bottom bottom",
-            ease:"power1.inOut",
+            ease:"none",
             scrollTrigger:{
-            trigger:".timeline",
-            start:"top center",
-            end:"70% center",
-            
-            onUpdate:(self)=>{
-                gsap.to(".timeline",{
-                    scaleY:1 - self.progress
-                })
+                trigger:".timeline",
+                start:"top center",
+                end:"70% center",
+                scrub:0.5
             }
-        }
         })
         gsap.utils.toArray(".expText").forEach((text)=>{
         gsap.from(text,{

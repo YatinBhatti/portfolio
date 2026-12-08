@@ -139,13 +139,7 @@ section {
 
     &.scrolled {
       @apply top-0;
-      background: linear-gradient(
-        to bottom,
-        rgb(251 251 251 / 0.9),
-        rgb(251 251 251 / 0.65)
-      );
-      backdrop-filter: blur(10px) saturate(180%); /* saturate adds color pop */
-      -webkit-backdrop-filter: blur(10px) saturate(180%);
+      background: rgb(251 251 251 / 0.95); /* no blur: costly while scrolling */
       border-bottom: 1px solid rgb(27 42 65 / 0.1);
     }
 
@@ -266,7 +260,7 @@ section {
         -translate-y-1/2 flex justify-center items-center overflow-hidden;
 
       img {
-        @apply size-5 xl:-translate-y-32 translate-y-0 animate-bounce group-hover:translate-y-0 transition-all duration-500;
+        @apply size-5 brightness-0 xl:-translate-y-32 translate-y-0 animate-bounce group-hover:translate-y-0 transition-all duration-500;
       }
     }
   }
@@ -357,7 +351,7 @@ section {
       }
 
       img {
-        @apply inline-block;
+        @apply inline-block brightness-0;
       }
     }
   }
@@ -442,7 +436,7 @@ section {
 .marquee-box {
   display: flex;
   align-items: center;
-  width: 200%;
+  width: max-content;
   height: 100%;
   position: absolute;
   overflow: hidden;
@@ -452,11 +446,11 @@ section {
   float: left;
 }
 @keyframes marquee {
-  0% {
-    left: 0;
+  from {
+    transform: translateX(0);
   }
-  100% {
-    left: -100%;
+  to {
+    transform: translateX(-50%);
   }
 }
 /* marquee end */
@@ -480,7 +474,6 @@ section {
   border-radius: 12px;
   border: 2px solid transparent;
   background: var(--gradient);
-  background-attachment: fixed;
   mask: linear-gradient(#0000, #0000),
     conic-gradient(
       from calc((var(--start) - 15) * 1deg),

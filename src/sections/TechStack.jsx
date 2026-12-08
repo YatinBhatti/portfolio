@@ -1,9 +1,13 @@
 import React from 'react'
-import TitleHeader from '../components/TItleHeader'
-import TechIcon from '../components/Models/TechLogos/TechIcon'
+import TitleHeader from '../components/TitleHeader'
 import { techStackIcons, techStackImgs } from '../constants'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { lazy, Suspense } from 'react'
+
+gsap.registerPlugin(ScrollTrigger)
+const TechIcon = lazy(() => import('../components/Models/TechLogos/TechIcon'))
 
 const TechStack = () => {
     useGSAP(()=>{
@@ -32,7 +36,9 @@ gsap.fromTo(".tech-card",{y:50,opacity:0},{
                 <div className='tech-card-animated-bg' />
                 <div className="tech-card-content" >
                     <div className="tech-icon-wrapper">
-                        <TechIcon model={icon}/>
+                        <Suspense fallback={null}>
+                            <TechIcon model={icon}/>
+                        </Suspense>
                         </div>
                         <div className="padding-x w-full">
                             <p>{icon.name}</p>

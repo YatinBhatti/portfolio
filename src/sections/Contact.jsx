@@ -1,8 +1,9 @@
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 
 import TitleHeader from "../components/TitleHeader";
-import ContactExperience from "../components/Models/contact/ContactExperience";
+
+const ContactExperience = lazy(() => import("../components/Models/contact/ContactExperience"));
 
 const Contact = () => {
   const formRef = useRef(null);
@@ -108,8 +109,10 @@ const Contact = () => {
             </div>
           </div>
           <div className="xl:col-span-7 min-h-96">
-            <div className="bg-[#cd7c2e] w-full h-full hover:cursor-grab rounded-3xl overflow-hidden">
-              <ContactExperience />
+            <div className="bg-sky w-full h-full hover:cursor-grab rounded-3xl overflow-hidden">
+              <Suspense fallback={null}>
+                <ContactExperience />
+              </Suspense>
             </div>
           </div>
         </div>

@@ -38,13 +38,13 @@ useGSAP(()=>{
 },[])
 
   return (
-    <div if="work" ref={sectionRef} className="app-showcase">
+    <div id="work" ref={sectionRef} className="app-showcase">
         <div className='w-full' >
             <div className="showcaselayout">
                 {/**LEFT SIDE */}
                 <div ref={project1Ref} className='first-project-wrapper' >
                     <div className='image-wrapper' >
-                    <img src="/images/project1.png" alt="ryde"/>
+                    <img src="/images/project1.webp" alt="ryde"/>
                     </div>
                     <div className="text-content">
                         <h2>On-Demand Rides Made Simple with a Powerful, User-Friendly App called Ryde</h2>
@@ -55,7 +55,7 @@ useGSAP(()=>{
                 <div ref={project2Ref} className="project-list-wrapper overflow-hidden">
                     <div className="project">
                         <div className='image-wrapper bg-[#ffefdb]'>
-                        <img src="/images/project2.png" alt="library management platform"/>
+                        <img src="/images/project2.webp" alt="library management platform"/>
                         </div>
                         <div>
                             <h2>Library Management Platform</h2>
@@ -63,7 +63,7 @@ useGSAP(()=>{
                     </div>
                     <div ref={project3Ref} className="project">
                         <div className='image-wrapper bg-[#ffe7eb]'>
-                        <img src="/images/project3.png" alt="YC Directory"/>
+                        <img src="/images/project3.webp" alt="YC Directory"/>
                         </div>
                         <div>
                             <h2>YC Directory - A Startup Showcase App</h2>
