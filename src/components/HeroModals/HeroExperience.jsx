@@ -1,0 +1,41 @@
+import { OrbitControls } from '@react-three/drei'
+import { Canvas } from '@react-three/fiber'
+import React, { Suspense } from 'react'
+import { useMediaQuery } from 'react-responsive'
+import { Room } from './Room'
+import HeroLights from './HeroLights'
+
+const HeroExperience = () => {
+    const isTablet=useMediaQuery({query:"(max-width: 1024px)"})
+    const isMobile=useMediaQuery({query:"(max-width: 768px)"})
+  return (
+    <Canvas
+    frameloop="demand"
+    dpr={[1, 1.5]}  //caps pixel count on high-res screens
+    camera={{ position: [0, 0, 15], fov: 50 }}  //field of view
+    >
+      <HeroLights />
+      {/* no controls on touch-sized screens, so swiping over the model scrolls the page */}
+      {!isTablet && (
+        <OrbitControls
+        enablePan={false}
+        maxDistance={20}
+        minDistance={5}
+        minPolarAngle={Math.PI/5}
+        maxPolarAngle={Math.PI/2}
+        />
+      )}
+      <Suspense fallback={null}>
+        <group
+        scale={isMobile?0.7:1}
+        position={[0,-3.5,0]}
+        rotation={[0,-Math.PI/4,0]}
+        >
+          <Room/>
+        </group>
+      </Suspense>
+    </Canvas>
+  )
+}
+
+export default HeroExperience
