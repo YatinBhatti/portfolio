@@ -1,11 +1,9 @@
-import { useMediaQuery } from 'react-responsive'
 import LazyCanvas from '../../LazyCanvas'
 import { Environment, Float, Lightformer, OrbitControls, useGLTF } from '@react-three/drei'
 import React, { useEffect } from 'react'
 import * as THREE from "three"
 const TechIcon = ({model}) => {
     const scene=useGLTF(model.modelPath);
-    const isTablet=useMediaQuery({query:"(max-width: 1024px)"})
     useEffect(()=>{
         if(model.name==="Interactive Developer"){
             scene.scene.traverse((child)=>{
@@ -28,8 +26,7 @@ const TechIcon = ({model}) => {
             <Lightformer position={[-5,0,2]} scale={4} intensity={1} color="#c6e7ff"/>
             <Lightformer position={[5,-1,2]} scale={4} intensity={1} color="#ffddae"/>
         </Environment>
-        {/* off on touch screens so swiping scrolls the page */}
-        {!isTablet && <OrbitControls enableZoom={false}/>}
+        <OrbitControls enableZoom={false} enablePan={false}/>
         <Float speed={5.5} rotationIntensity={0.5} floatIntensity={0.9}>
             <group scale={model.scale} rotation={model.rotation}>
                 <primitive object={scene.scene}/>

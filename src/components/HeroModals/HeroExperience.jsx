@@ -15,20 +15,18 @@ const HeroExperience = () => {
     camera={{ position: [0, 0, 15], fov: 50 }}  //field of view
     >
       <HeroLights />
-      {/* no controls on touch-sized screens, so swiping over the model scrolls the page */}
-      {!isTablet && (
-        <OrbitControls
-        enablePan={false}
-        maxDistance={20}
-        minDistance={5}
-        minPolarAngle={Math.PI/5}
-        maxPolarAngle={Math.PI/2}
-        />
-      )}
+      <OrbitControls
+      enableZoom={!isTablet}
+      enablePan={false}
+      maxDistance={20}
+      minDistance={5}
+      minPolarAngle={Math.PI/5}
+      maxPolarAngle={Math.PI/2}
+      />
       <Suspense fallback={null}>
         <group
-        scale={isMobile?0.7:1}
-        position={[0,-3.5,0]}
+        scale={isMobile?0.9:1}
+        position={[0,isMobile?-2.6:-3.5,0]}
         rotation={[0,-Math.PI/4,0]}
         >
           <Room/>

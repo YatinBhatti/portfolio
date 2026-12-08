@@ -61,8 +61,8 @@ const Hero = () => {
         </div>
         </header>
         {/*RIGHT 3D MODEL */}
-        <figure>  {/*standalone piece of content*/}
-            <div className='hero-3d-layout'>
+        <figure className="w-full xl:w-auto">  {/*standalone piece of content*/}
+            <div className='hero-3d-layout model-touch'>
                 <Suspense fallback={null}>
                     <HeroExperience/>
                 </Suspense>

@@ -113,7 +113,7 @@ section {
   }
 
   .hero-layout {
-    @apply relative z-10 xl:mt-20 mt-32 md:h-dvh h-[80vh] flex xl:items-center items-start justify-center;
+    @apply relative z-10 xl:mt-20 mt-32 xl:h-dvh flex flex-col xl:flex-row xl:items-center items-start justify-center;
   }
 
   .hero-text {
@@ -131,7 +131,7 @@ section {
   }
 
   .hero-3d-layout {
-    @apply xl:w-[70%] w-full h-full min-h-[50vh] absolute xl:-top-20 top-24 xl:-right-20 right-0;
+    @apply relative w-full h-[50svh] md:h-[60svh] xl:absolute xl:w-[70%] xl:h-full xl:-top-20 xl:-right-20;
   }
 
   .navbar {
@@ -139,7 +139,9 @@ section {
 
     &.scrolled {
       @apply top-0;
-      background: rgb(251 251 251 / 0.95); /* no blur: costly while scrolling */
+      /* frosted glass: lower the 0.65 for a more see-through bar */
+      background: rgb(251 251 251 / 0.65);
+      backdrop-filter: blur(24px) saturate(180%);
       border-bottom: 1px solid rgb(27 42 65 / 0.1);
     }
 
@@ -357,6 +359,13 @@ section {
   }
 }
 
+/* 3D models on touch screens: swipe sideways to rotate, up/down to scroll.
+   !important is needed because OrbitControls sets touch-action: none inline. */
+.model-touch,
+.model-touch * {
+  touch-action: pan-y !important;
+}
+
 /* Hero text slider starts */
 .slide {
   display: inline-block;
@@ -501,4 +510,31 @@ section {
 
 .card:hover::before {
   opacity: 1;
+}
+/* cursor dot: white + "difference" inverts whatever is behind it */
+.cursor-dot {
+  position: fixed;
+  top: -32px;
+  left: -32px;
+  width: 64px;
+  height: 64px;
+  z-index: 9999;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0;
+}
+.cursor-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #fff; /* literal: the theme's "white" token is dark ink */
+  transform: scale(0.22);
+  transition: transform 0.25s ease;
+}
+.cursor-dot.visible {
+  opacity: 1;
+}
+.cursor-dot.grow::before {
+  transform: scale(1);
 }
