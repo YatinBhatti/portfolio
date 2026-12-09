@@ -47,8 +47,10 @@ useGSAP(()=>{
                     <img src="/images/project1.webp" alt="ryde"/>
                     </div>
                     <div className="text-content">
-                        <h2>On-Demand Rides Made Simple with a Powerful, User-Friendly App called Ryde</h2>
-                        <p className="text-white-50 md:text-xl">AN app built with React Native, Expo, TailwindCSS for a fast, user-friendly experience</p>
+                        <h2>Eloomin — A social networking app focused on authentic connections</h2>
+                        <p className="text-white-50 md:text-xl">A cross-platform social media application built with React Native CLI,
+        featuring real-time messaging with WebSockets, push notifications,
+        geolocation and Apple in-app subscriptions.</p>
                     </div>
                 </div>
                 {/**RIGHT SIDE */}
@@ -58,7 +60,7 @@ useGSAP(()=>{
                         <img src="/images/project2.webp" alt="library management platform"/>
                         </div>
                         <div>
-                            <h2>Library Management Platform</h2>
+                            <h2>HireRocks — Employee Productivity Tracking App</h2>
                         </div>
                     </div>
                     <div ref={project3Ref} className="project">
@@ -66,7 +68,7 @@ useGSAP(()=>{
                         <img src="/images/project3.webp" alt="YC Directory"/>
                         </div>
                         <div>
-                            <h2>YC Directory - A Startup Showcase App</h2>
+                            <h2>Peace Accord — Real-Time Polling Platform</h2>
                         </div>
                     </div>
                 </div>
