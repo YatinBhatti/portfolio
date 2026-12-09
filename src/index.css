@@ -540,3 +540,34 @@ section {
 .cursor-dot.grow::before {
   transform: scale(1);
 }
+
+/* coloured glow that follows the pointer inside a card */
+.hue-card {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+}
+.hue-card > * {
+  position: relative;
+  z-index: 1;
+}
+.hue-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background:
+    radial-gradient(180px circle at calc(var(--mx) + 40px) calc(var(--my) + 20px), rgb(255 190 102 / 0.45), transparent 70%),
+    radial-gradient(200px circle at calc(var(--mx) - 50px) calc(var(--my) + 30px), rgb(124 196 255 / 0.5), transparent 70%),
+    radial-gradient(180px circle at var(--mx) calc(var(--my) - 50px), rgb(255 150 196 / 0.4), transparent 70%),
+    radial-gradient(160px circle at calc(var(--mx) + 60px) calc(var(--my) + 60px), rgb(180 160 255 / 0.4), transparent 70%);
+}
+@media (hover: hover) {
+  .hue-card:hover::before {
+    opacity: 1;
+  }
+}
