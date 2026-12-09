@@ -1,5 +1,6 @@
 import Navbar from "./components/Navbar"
 import CursorDot from "./components/CursorDot"
+import CardGlow from "./components/CardGlow"
 import Hero from "./sections/Hero"
 import ShowcaseSection from "./sections/ShowcaseSection"
 import LogoSection from "./sections/LogoSection"
@@ -14,6 +15,7 @@ const App = () => {
   return (
     <>
     <CursorDot/>
+    <CardGlow/>
     <Navbar/>
     <Hero/>
     <ShowcaseSection/>
