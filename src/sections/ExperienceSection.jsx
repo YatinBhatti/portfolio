@@ -24,9 +24,9 @@ const ExperienceSection = () => {
             }
         })
         })
-        gsap.fromTo(".gradient-line",{scaleY:0},{
-            scaleY:1,
-            transformOrigin:"top top",
+        gsap.to(".timeline",{
+            scaleY:0,
+            transformOrigin:"bottom bottom",
             ease:"none",
             scrollTrigger:{
                 trigger:".timeline",
